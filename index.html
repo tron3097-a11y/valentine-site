@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I Have a Question…</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; font-family: 'Nunito', sans-serif; }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(180deg, #0b0b14, #111827, #000);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: #fff;
+    }
+
+    .stars {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(2px 2px at 20% 30%, #fff, transparent),
+                  radial-gradient(1.5px 1.5px at 70% 20%, #fff, transparent),
+                  radial-gradient(1px 1px at 40% 80%, #fff, transparent);
+      opacity: 0.25;
+      z-index: 0;
+    }
+
+    .anime-char {
+      position: fixed;
+      bottom: 0;
+      right: -10px;
+      width: 160px;
+      opacity: 0.22;
+      filter: grayscale(100%);
+      z-index: 0;
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      background: rgba(20,20,35,0.85);
+      backdrop-filter: blur(18px);
+      border-radius: 26px;
+      padding: 26px 22px;
+      width: 92vw;
+      max-width: 390px;
+      min-height: 82vh;
+      text-align: center;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.75);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      animation: slideUp 1s ease;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 1.85rem;
+      margin-bottom: 14px;
+      font-weight: 800;
+    }
+
+    p {
+      font-size: 1.05rem;
+      line-height: 1.5;
+      opacity: 0.96;
+    }
+
+    .btns {
+      margin-top: 34px;
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      padding: 14px 30px;
+      border-radius: 999px;
+      font-size: 1.05rem;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .yes {
+      background: linear-gradient(135deg, #ff5fa2, #ff2e63);
+      color: #fff;
+      font-weight: 700;
+      box-shadow: 0 16px 35px rgba(255,46,99,0.5);
+    }
+
+    .yes:hover { transform: scale(1.1); }
+
+    .no {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      position: relative;
+    }
+
+    .float {
+      position: fixed;
+      bottom: -20px;
+      font-size: 22px;
+      animation: floatUp 6s linear forwards;
+      opacity: 0.85;
+      z-index: 1;
+    }
+
+    @keyframes floatUp {
+      to { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+    }
+
+    .final {
+      font-size: 1.45rem;
+      color: #ff8fb8;
+      margin-top: 18px;
+      font-weight: 700;
+    }
+
+    .sendBtn {
+      margin-top: 16px;
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      font-size: 0.95rem;
+      padding: 12px 22px;
+    }
+
+    .hint {
+      font-size: 0.9rem;
+      opacity: 0.85;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="stars"></div>
+<img class="anime-char" src="https://i.imgur.com/7G9YJXq.png" alt="anime character" />
+
+<audio id="bgm" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2023/08/07/audio_8b30e2d87f.mp3?filename=japanese-lofi-147979.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="shutter">
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_4a8d7b67b4.mp3?filename=camera-shutter-11380.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+  <h1 id="question">I have a question… 🌸</h1>
+  <p id="sub">Not a heavy one. Just an honest one.</p>
+
+  <div class="btns" id="buttons">
+    <button class="yes" onclick="nextStep()">Yes 💖</button>
+    <button class="no" id="noBtn">No 🙃</button>
+  </div>
+</div>
+
+<script>
+  const questions = [
+    "Random thought… you have a really calm vibe ✨",
+    "Do you enjoy conversations that just flow? 🌙",
+    "Late evening walks sound comforting to you? 🚶‍♀️🍃",
+    "Chai tastes better when the company is right, right? ☕",
+    "You feel like someone who notices small things 🌸",
+    "Matching vibes matter more than loud plans, agreed? 😌",
+    "Long talks > fast replies? 📱✨",
+    "I think you’d make simple moments feel special 💫",
+    "If I asked you for a calm chai date… ☕",
+    "Would you love to give it a yes? 💖"
+  ];
+
+  let index = 0;
+  const qEl = document.getElementById('question');
+  const subEl = document.getElementById('sub');
+  const noBtn = document.getElementById('noBtn');
+  const bgm = document.getElementById('bgm');
+  const shutter = document.getElementById('shutter');
+
+  document.body.addEventListener('click', () => {
+    bgm.volume = 0.45;
+    bgm.play();
+  }, { once: true });
+
+  function nextStep() {
+    spawnFX();
+
+    if (index < questions.length) {
+      qEl.textContent = questions[index];
+      subEl.textContent = "Just being honest here 🙂";
+      index++;
+    }
+
+    if (index === questions.length) {
+      showFinal();
+    }
+  }
+
+  function showFinal() {
+    document.getElementById('buttons').remove();
+    shutter.play();
+    subEl.innerHTML = `
+      <div class='final'>Screenshot this & send me 💖</div>
+      <div class='hint'>No pressure. Just good vibes 😌</div>
+      <button class='sendBtn' onclick="alert('Screenshot niye DM koro 💌')">Send me this screenshot 💌</button>
+    `;
+  }
+
+  noBtn.addEventListener('mouseover', () => {
+    const x = Math.random() * 240 - 120;
+    const y = Math.random() * 240 - 120;
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+  });
+
+  function spawnFX() {
+    const icons = ['❤️','🌸','✨','💫','☕'];
+    for (let i = 0; i < 6; i++) {
+      const el = document.createElement('div');
+      el.className = 'float';
+      el.textContent = icons[Math.floor(Math.random()*icons.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.animationDuration = 3 + Math.random() * 4 + 's';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 7000);
+    }
+  }
+</script>
+</body>
+</html>
